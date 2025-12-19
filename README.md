@@ -20,6 +20,7 @@ A super simple library to manage and create Mapchart save files.
 <details>
     <summary>Creating a new map</summary>
 
+
     ```python
     import mapchartpy as mc
 
@@ -30,6 +31,7 @@ A super simple library to manage and create Mapchart save files.
 
 <details>
     <summary>Highlighting a country</summary>
+
 
     ```python
     import mapchartpy as mc
@@ -53,6 +55,7 @@ A super simple library to manage and create Mapchart save files.
 
 <details>
     <summary>Highlighting US states</summary>
+
 
     ```python
     import mapchartpy as mc
@@ -80,6 +83,7 @@ A super simple library to manage and create Mapchart save files.
 <details>
     <summary>Creating a map of a specific region</summary>
 
+
     For example, here's europe:
 
     ```python
@@ -92,6 +96,7 @@ A super simple library to manage and create Mapchart save files.
 
 <details>
     <summary>Saving the map file</summary>
+
 
     ```python
     import mapchartpy as mc
