@@ -1,7 +1,7 @@
 from typing import Literal, List
 from pathlib import Path
 import json
-from .savefile import SaveFile, HexColor, GenericCountry, COUNTRIES, TERRITORIES, GENERIC_COUNTRIES
+from .savefile import SaveFile, HexColor, GenericCountry, COUNTRIES, TERRITORIES, GENERIC_COUNTRIES, PageType
 import logging
 from copy import deepcopy
 
@@ -131,6 +131,16 @@ class Save:
 
         self.data["groups"][color.lower()] = {"label": label, "paths": []}
 
+    def set_map_type(self, map_type: PageType):
+        """
+        Changes the map type (e.g Europe, World, etc..)
+        
+        :param self: Instance of the Save class
+        :param map_type: Type of the map (E.g Europe, Asia...)
+        :type map_type: PageType
+        """
+        self.data["page"] = map_type
+
     @staticmethod
     def get_area_type(area: str) -> Literal["country", "territory"] | None:
         """
@@ -163,7 +173,7 @@ class Save:
         return list(COUNTRIES + TERRITORIES)
 
     @staticmethod
-    def turn_into_mapchart(country: str) -> GenericCountry | None:
+    def format_country(country: str) -> GenericCountry | None:
         """
         Tries turning a country name into a format accepted by mapchart. (E.g: French guiana -> French_Guiana)
         
